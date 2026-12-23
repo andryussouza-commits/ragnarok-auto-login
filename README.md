@@ -1,4 +1,4 @@
-# Ragnarok Auto Login (Monitor de Bots v4.5)
+# Ragnarok Auto Login (Monitor de Bots v4.6)
 
 Utilitário para Windows focado no monitoramento automático de clientes e bots do Ragnarok (`MonitorBotsNovo.exe`).
 
@@ -14,6 +14,7 @@ Utilitário para Windows focado no monitoramento automático de clientes e bots 
 - **Perfil da conta e mapa por bot no lote (v4.4):** na aba **Login em Lote** cada bot/porta tem campos de **Perfil** (perfil de login do ROS) e **Mapa (config)** (configuração do ROS; o mapa inicial vem do `TargetMap` da configuração). O lote aplica o perfil e o mapa escolhidos antes de abrir o Ragnarok de cada bot; campo vazio mantém o que já está selecionado no ROS. As escolhas ficam salvas em `lote_selecao` no `config.json`. Se o ROS recusar o perfil ou o mapa, aquele bot é marcado como falhou sem abrir o Ragnarok e o lote segue para o próximo.
 - **Recuperação de quedas (*crash recovery*):** reinicia após falhas respeitando limites e tempo de cooldown configuráveis.
 - **Resolução 640x480 forçada no ROS (v4.5):** antes de abrir o Ragnarok (no monitor, crash recovery e login em lote) e durante o monitoramento, garante que a configuração ativa do ROS esteja em `640x480` (`GameResolution: 2`) e recarrega via `POST /reload-config`.
+- **Um Ragnarok por bot (v4.6):** o monitor garante que cada porta/bot use um `Ragexe.exe` (PID) diferente. O Ragexe novo é identificado pelo processo que realmente abriu, a seleção só é aceita quando o `/status` confirma o PID e nenhuma outra porta o usa (com retry em portas lentas), e bots que já estejam com o mesmo PID são corrigidos automaticamente antes de iniciar.
 - **Gerenciamento de janelas:** minimiza automaticamente todas as janelas do Ragnarok a cada **20 minutos** por padrão (`intervalo_minimizar: 1200`, configurável em minutos na aba **Configurações**).
 - **Watchdog e alertas:** monitora travamentos de log, ausência de resposta da API e envia notificações.
 
