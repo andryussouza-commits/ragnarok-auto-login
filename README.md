@@ -1,4 +1,4 @@
-# Ragnarok Auto Login (Monitor de Bots v4.6)
+# Ragnarok Auto Login (Monitor de Bots v4.7)
 
 Utilitário para Windows focado no monitoramento automático de clientes e bots do Ragnarok (`MonitorBotsNovo.exe`).
 
@@ -15,6 +15,7 @@ Utilitário para Windows focado no monitoramento automático de clientes e bots 
 - **Recuperação de quedas (*crash recovery*):** reinicia após falhas respeitando limites e tempo de cooldown configuráveis.
 - **Resolução 640x480 forçada no ROS (v4.5):** antes de abrir o Ragnarok (no monitor, crash recovery e login em lote) e durante o monitoramento, garante que a configuração ativa do ROS esteja em `640x480` (`GameResolution: 2`) e recarrega via `POST /reload-config`.
 - **Um Ragnarok por bot (v4.6):** o monitor garante que cada porta/bot use um `Ragexe.exe` (PID) diferente. O Ragexe novo é identificado pelo processo que realmente abriu, a seleção só é aceita quando o `/status` confirma o PID e nenhuma outra porta o usa (com retry em portas lentas), e bots que já estejam com o mesmo PID são corrigidos automaticamente antes de iniciar.
+- **Avisos em amarelo / logs fixos (v4.7):** quando o log do bot informa **peso máximo** (`Player weight limit reached`), **inventário lotado** (`Player item count limit reached`) ou `Player limits reached`, o monitor grava um aviso em amarelo no Log e na aba própria **⚠️ Avisos**, com o **e-mail da conta** (lido do perfil de login do ROS), a porta/bot e a linha original. Os avisos ficam salvos em `monitor_avisos.txt`. Se o jogo ficar tentando conectar/reconectando ou desconectado por mais de **1 hora** (configurável em `aviso_reconexao_min`), também gera um aviso amarelo com a conta. A repetição dos avisos de peso/inventário é controlada por `aviso_limite_repetir_min` (padrão 5 min).
 - **Gerenciamento de janelas:** minimiza automaticamente todas as janelas do Ragnarok a cada **20 minutos** por padrão (`intervalo_minimizar: 1200`, configurável em minutos na aba **Configurações**).
 - **Watchdog e alertas:** monitora travamentos de log, ausência de resposta da API e envia notificações.
 

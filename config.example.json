@@ -30,6 +30,8 @@
     "crash_espera_seg": 120,
     "sem_api_alerta_min": 2,
     "alerta_repetir_min": 10,
+    "aviso_limite_repetir_min": 5.0,
+    "aviso_reconexao_min": 60.0,
     "watchdog_min": 10,
     "pc_identificador": "pc1",
     "notificar_sempre": true
